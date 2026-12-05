@@ -123,7 +123,10 @@
 
   function ghError(e) {
     if (e.status === 401) return "التوكن غير صحيح أو انتهت صلاحيته";
-    if (e.status === 403) return "التوكن لا يملك صلاحية الكتابة (Contents: Read and write)";
+    if (e.status === 403)
+      return /rate limit/i.test(e.message)
+        ? "طلبات كثيرة في وقت قصير، انتظر دقيقة ثم أعد المحاولة"
+        : `التوكن لا يملك صلاحية الكتابة على هذا المستودع — تأكد أن Contents = Read and write وأن المستودع ${gh ? gh.repo : ""} مختار (${e.message})`;
     if (e.status === 404) return "المستودع غير موجود أو التوكن لا يملك صلاحية عليه";
     if (e.status === 409) return "تعارض في الحفظ، أعد المحاولة";
     if (e.status === 422) return "الملف كبير جداً أو غير مقبول";
