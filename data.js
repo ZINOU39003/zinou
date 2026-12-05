@@ -150,67 +150,6 @@ window.SITE_DATA = {
           "price": 20000
         }
       ]
-    },
-    {
-      "id": "tucson",
-      "brand": "Hyundai",
-      "model": "Tucson",
-      "years": "2021 - 2024",
-      "image": "",
-      "flashes": [
-        {
-          "type": "pro",
-          "price": 16000
-        },
-        {
-          "type": "ultimate",
-          "price": 27000
-        }
-      ]
-    },
-    {
-      "id": "seat-leon",
-      "brand": "Seat",
-      "model": "Leon",
-      "years": "2013 - 2020",
-      "image": "",
-      "flashes": [
-        {
-          "type": "basic",
-          "price": 8000
-        },
-        {
-          "type": "pro",
-          "price": 15000
-        }
-      ]
-    },
-    {
-      "id": "audi-a3",
-      "brand": "Audi",
-      "model": "A3",
-      "years": "2013 - 2020",
-      "image": "",
-      "flashes": [
-        {
-          "type": "basic",
-          "price": 9000
-        },
-        {
-          "type": "pro",
-          "price": 17000
-        },
-        {
-          "type": "ultimate",
-          "price": 30000,
-          "features": [
-            "كل مزايا الفلاش الاحترافي",
-            "تفعيل Virtual Cockpit",
-            "إضاءة داخلية 30 لون",
-            "تفعيل Lane Assist"
-          ]
-        }
-      ]
     }
   ]
 };
