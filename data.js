@@ -129,27 +129,6 @@ window.SITE_DATA = {
           "price": 13000
         }
       ]
-    },
-    {
-      "id": "clio5",
-      "brand": "Renault",
-      "model": "Clio 5",
-      "years": "2019 - 2024",
-      "image": "",
-      "flashes": [
-        {
-          "type": "basic",
-          "price": 7000
-        },
-        {
-          "type": "pro",
-          "price": 12000
-        },
-        {
-          "type": "ultimate",
-          "price": 20000
-        }
-      ]
     }
   ]
 };
