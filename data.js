@@ -5,129 +5,85 @@
 window.SITE_DATA = {
   "config": {
     "shopName": "ZINOU",
-    "tagline": "برمجة وفلاش شاشات السيارات باحترافية",
+    "tagline": "برمجة وفلاش شاشات Geely Coolray باحترافية",
     "whatsapp": "213697148209",
     "currency": "دج",
     "orderMessage": "السلام عليكم، أريد طلب فلاش"
   },
   "flashes": {
-    "basic": {
-      "name": "فلاش أساسي",
-      "badge": "",
-      "color": "#3b82f6",
-      "thumb": "",
-      "video": "videos/basic.mp4",
-      "short": "تحديث النظام وإضافة اللغة العربية والتطبيقات الأساسية",
+    "coolray2": {
+      "name": "فلاش Coolray 2.0",
+      "badge": "الأحدث",
+      "color": "#ef4444",
+      "thumb": "images/volkswagen-golf-7-mxb0x56i.jpg",
+      "video": "",
+      "short": "واجهة ZinOu BLS Assist + ترجمة النظام + Android Auto + أكثر من 40 تطبيق",
       "features": [
-        "تحديث نظام الشاشة لآخر إصدار",
-        "إضافة اللغة العربية بالكامل",
-        "تفعيل Apple CarPlay و Android Auto",
-        "تحسين سرعة الشاشة"
+        "واجهة ZinOu BLS Assist Professional: السرعة، الوقود، دورات المحرك، حرارة المحرك، البطارية، ضغط الإطارات، حالة الأبواب وفرامل اليد",
+        "ترجمة واجهة النظام بالكامل: الإعدادات، المكيف، الهاتف، الموسيقى، المعرض، الطقس، مركز التحكم، المتجر والركن",
+        "واجهة رئيسية جديدة (Geely Auto Launcher)",
+        "لوحة قيادة Coolray مخصصة وعرض ثلاثي الأبعاد للسيارة",
+        "Android Auto على شاشة السيارة",
+        "تثبيت أي تطبيق مباشرة على الشاشة + متجر تطبيقات CoolStore",
+        "تقسيم الشاشة لتطبيقين ونافذة فيديو عائمة (PiP)",
+        "خريطة مصغرة على الشاشة",
+        "أوامر مباشرة للنظام وأزرار مخصصة",
+        "أوضاع القيادة والتحكم السريع في أوضاع المكيف",
+        "عرض ناقل الحركة على الشاشة",
+        "محسّن الصوت Viper ومضخم صوت للموسيقى",
+        "خلفيات متحركة: قطة، كلب، باندا، بطريق، تنين وغيرها",
+        "لوحة مفاتيح بالعربية (Gboard و SwiftKey)",
+        "التحكم الصوتي ومركز تخصيص الشاشة والخلفيات",
+        "الطقس، التقويم، مدير الملفات وإغلاق التطبيقات بضغطة"
       ],
       "apps": [
-        "CarPlay",
-        "Android Auto",
-        "Bluetooth",
-        "Radio"
-      ],
-      "details": "مناسب لمن يريد شاشة سريعة ومستقرة بدون تعقيد. مدة التركيب حوالي 30 دقيقة، مع ضمان على البرمجة.",
-      "duration": "30 دقيقة",
-      "warranty": "ضمان 6 أشهر"
-    },
-    "pro": {
-      "name": "فلاش احترافي",
-      "badge": "الأكثر طلباً",
-      "color": "#f59e0b",
-      "thumb": "",
-      "video": "videos/pro.mp4",
-      "short": "كل مزايا الأساسي + تفعيل مزايا مخفية في السيارة",
-      "features": [
-        "كل مزايا الفلاش الأساسي",
-        "تفعيل مزايا مخفية (Coding)",
-        "إضافة كاميرا خلفية بخطوط ديناميكية",
-        "عرض بيانات المحرك على الشاشة",
-        "تغيير شعار الإقلاع (Logo)",
-        "واجهة رياضية جديدة"
-      ],
-      "apps": [
-        "CarPlay",
-        "Android Auto",
         "YouTube",
-        "Netflix",
-        "Google Maps",
-        "Waze"
-      ],
-      "details": "الخيار المثالي لأغلب الزبائن. يعطيك تجربة كاملة مع واجهة عصرية ومزايا تجعل سيارتك كأنها فئة أعلى.",
-      "duration": "1 ساعة",
-      "warranty": "ضمان سنة"
-    },
-    "ultimate": {
-      "name": "فلاش ألتيميت",
-      "badge": "VIP",
-      "color": "#a855f7",
-      "thumb": "",
-      "video": "videos/ultimate.mp4",
-      "short": "أقصى ما يمكن تقديمه لسيارتك",
-      "features": [
-        "كل مزايا الفلاش الاحترافي",
-        "تفعيل العدادات الرقمية الكاملة",
-        "إضاءة داخلية (Ambient) مبرمجة",
-        "تفعيل مساعد الركن والحساسات",
-        "تحديثات مجانية لمدة سنة"
-      ],
-      "apps": [
-        "CarPlay لاسلكي",
-        "Android Auto لاسلكي",
-        "YouTube",
+        "SmartTube (يوتيوب بدون إعلانات)",
         "Netflix",
         "Spotify",
-        "TikTok",
+        "Yacine TV",
+        "Drama Live",
+        "Neo 4K Pro",
         "Google Maps",
-        "Waze"
+        "Organic Maps",
+        "GPS Navigation",
+        "Chrome",
+        "القرآن الكريم (Ayah)",
+        "الإذاعات الجزائرية (VRadio)",
+        "Android Auto",
+        "CoolStore",
+        "Gboard",
+        "SwiftKey",
+        "File Manager+",
+        "الطقس",
+        "التقويم",
+        "Volume Booster",
+        "Viper4Android"
       ],
-      "details": "باقة كاملة لعشاق التفاصيل. نعدّل كل ما يمكن تعديله برمجياً في سيارتك مع متابعة وتحديثات مجانية.",
-      "duration": "2 ساعة",
-      "warranty": "ضمان سنتين"
+      "details": "فلاش كامل لشاشة Geely Coolray يحوّلها إلى شاشة ذكية: واجهة احترافية تعرض كل معلومات السيارة، نظام مترجم، Android Auto، وأشهر تطبيقات الفيديو والخرائط والموسيقى والقرآن الكريم والإذاعات الجزائرية، مع إمكانية تثبيت أي تطبيق تريده.",
+      "duration": "",
+      "warranty": ""
     }
   },
   "cars": [
     {
-      "id": "golf7",
-      "brand": "Volkswagen",
-      "model": "Golf 7",
-      "years": "2013 - 2020",
-      "image": "images/volkswagen-golf-7-mxb0x56i.jpg",
+      "id": "coolray-full-option",
+      "brand": "Geely",
+      "model": "Coolray Full Option / Battle",
+      "years": "",
+      "image": "images/coolray-full-option.png",
       "flashes": [
-        {
-          "type": "basic",
-          "price": 8000
-        },
-        {
-          "type": "pro",
-          "price": 15000,
-          "oldPrice": 18000
-        },
-        {
-          "type": "ultimate",
-          "price": 25000
-        }
+        { "type": "coolray2" }
       ]
     },
     {
-      "id": "peugeot208",
-      "brand": "Peugeot",
-      "model": "208",
-      "years": "2019 - 2024",
-      "image": "",
+      "id": "coolray-super-max",
+      "brand": "Geely",
+      "model": "Coolray Super Max",
+      "years": "",
+      "image": "images/coolray-super-max.png",
       "flashes": [
-        {
-          "type": "basic",
-          "price": 7000
-        },
-        {
-          "type": "pro",
-          "price": 13000
-        }
+        { "type": "coolray2" }
       ]
     }
   ]

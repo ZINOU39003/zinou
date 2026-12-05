@@ -45,7 +45,7 @@
   }
 
   function currency(n) {
-    if (n === "" || n == null) return "";
+    if (n === "" || n == null) return "السعر عند الطلب";
     return Number(n).toLocaleString("fr-FR").replace(/ | /g, " ") + " " + (data.config.currency || "");
   }
 
@@ -351,7 +351,7 @@
                   return `
             <div class="fl-row ${e ? "" : "off"}" data-k="${esc(k)}">
               <label class="chk"><input type="checkbox" ${e ? "checked" : ""}><i class="dot" style="background:${esc(data.flashes[k].color)}"></i>${esc(data.flashes[k].name)}</label>
-              <input type="number" name="price" inputmode="numeric" min="0" placeholder="السعر" value="${e ? esc(e.price) : ""}">
+              <input type="number" name="price" inputmode="numeric" min="0" placeholder="السعر (فارغ = عند الطلب)" value="${e ? esc(e.price) : ""}">
               <input type="number" name="oldPrice" inputmode="numeric" min="0" placeholder="سعر قبل التخفيض (اختياري)" value="${e && e.oldPrice ? esc(e.oldPrice) : ""}">
             </div>`;
                 })
@@ -392,8 +392,8 @@
         const k = row.dataset.k;
         const price = $("[name=price]", row).value;
         const oldPrice = $("[name=oldPrice]", row).value;
-        if (price === "") { toast(`اكتب سعر "${data.flashes[k].name}"`, "err"); return false; }
-        const e = { ...(old.find((x) => x.type === k) || {}), type: k, price: Number(price) };
+        const e = { ...(old.find((x) => x.type === k) || {}), type: k };
+        if (price !== "") e.price = Number(price); else delete e.price; // فارغ = السعر عند الطلب
         if (oldPrice) e.oldPrice = Number(oldPrice); else delete e.oldPrice;
         next.push(e);
       }

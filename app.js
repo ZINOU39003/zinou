@@ -6,7 +6,8 @@
   /* ---------- helpers ---------- */
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const price = (n) => Number(n).toLocaleString("fr-FR").replace(/ | /g, " ") + " " + C.currency;
+  const hasPrice = (n) => n !== "" && n != null && !isNaN(n);
+  const price = (n) => !hasPrice(n) ? "السعر عند الطلب" : Number(n).toLocaleString("fr-FR").replace(/ | /g, " ") + " " + C.currency;
   const waLink = (text) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
 
   function getFlash(car, entry) {
@@ -70,7 +71,7 @@
   function carImage(car) {
     const svg = carSVG(car.model, hueOf(car.id));
     if (!car.image) return `<div class="car-img">${svg}</div>`;
-    return `<div class="car-img"><img src="${esc(car.image)}" alt="${esc(car.brand + " " + car.model)}" loading="lazy"
+    return `<div class="car-img${/\.png$/i.test(car.image) ? " contain" : ""}"><img src="${esc(car.image)}" alt="${esc(car.brand + " " + car.model)}" loading="lazy"
       onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.fb))" data-fb='${svg.replace(/'/g, "&#39;")}'></div>`;
   }
 
@@ -105,7 +106,8 @@
       document.getElementById("cars").innerHTML = list.length
         ? list
             .map((c, i) => {
-              const min = Math.min(...c.flashes.map((f) => f.price));
+              const prices = c.flashes.map((f) => f.price).filter(hasPrice);
+              const min = prices.length ? Math.min(...prices) : null;
               return `
               <a class="card car-card fade" style="animation-delay:${i * 50}ms" href="#/car/${encodeURIComponent(c.id)}">
                 ${carImage(c)}
@@ -114,7 +116,7 @@
                   <div class="car-model">${esc(c.model)}</div>
                   <div class="car-meta">
                     <span>${esc(c.years || "")}</span>
-                    <span class="from">ابتداءً من <b>${price(min)}</b></span>
+                    <span class="from">${min == null ? `<b>${price(min)}</b>` : `ابتداءً من <b>${price(min)}</b>`}</span>
                   </div>
                 </div>
               </a>`;
@@ -161,7 +163,7 @@
               <div class="flash-name">${esc(f.name)}</div>
               <div class="muted small">${esc(f.short || "")}</div>
               <div class="price-row">
-                <span class="price">${price(f.price)}</span>
+                <span class="price${hasPrice(f.price) ? "" : " ask"}">${price(f.price)}</span>
                 ${f.oldPrice ? `<s class="old">${price(f.oldPrice)}</s>` : ""}
               </div>
               <span class="more">التفاصيل والفيديو ←</span>
@@ -174,7 +176,7 @@
   }
 
   function viewFlash(car, f) {
-    const msg = `${C.orderMessage}\nالسيارة: ${car.brand} ${car.model} (${car.years || ""})\nالفلاش: ${f.name}\nالسعر: ${price(f.price)}`;
+    const msg = `${C.orderMessage}\nالسيارة: ${car.brand} ${car.model}${car.years ? ` (${car.years})` : ""}\nالفلاش: ${f.name}${hasPrice(f.price) ? `\nالسعر: ${price(f.price)}` : ""}`;
     const others = car.flashes.filter((e) => e.type !== f.id).map((e) => getFlash(car, e));
     app.innerHTML = `
       <a href="#/car/${encodeURIComponent(car.id)}" class="back">→ ${esc(car.brand)} ${esc(car.model)}</a>
@@ -202,9 +204,9 @@
         <aside class="order">
           ${f.badge ? `<span class="badge static">${esc(f.badge)}</span>` : ""}
           <h1>${esc(f.name)}</h1>
-          <div class="muted">${esc(car.brand)} ${esc(car.model)} · ${esc(car.years || "")}</div>
+          <div class="muted">${esc(car.brand)} ${esc(car.model)}${car.years ? ` · ${esc(car.years)}` : ""}</div>
           <div class="price-row big">
-            <span class="price">${price(f.price)}</span>
+            <span class="price${hasPrice(f.price) ? "" : " ask"}">${price(f.price)}</span>
             ${f.oldPrice ? `<s class="old">${price(f.oldPrice)}</s>` : ""}
           </div>
           <ul class="facts">
