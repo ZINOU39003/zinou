@@ -11,12 +11,25 @@ window.SITE_DATA = {
     "orderMessage": "السلام عليكم، أريد طلب فلاش"
   },
   "flashes": {
+    "5": {
+      "name": "5",
+      "badge": "54",
+      "color": "#22d3ee",
+      "thumb": "",
+      "video": "videos/5-mxb24zzo.mp4",
+      "short": "نمم",
+      "features": [],
+      "apps": [],
+      "details": "",
+      "duration": "",
+      "warranty": ""
+    },
     "coolray2": {
       "name": "فلاش Coolray 2.0",
       "badge": "الأحدث",
       "color": "#ef4444",
       "thumb": "images/volkswagen-golf-7-mxb0x56i.jpg",
-      "video": "",
+      "video": "videos/coolray2-mxb244kh.mp4",
       "short": "واجهة ZinOu BLS Assist + ترجمة النظام + Android Auto + أكثر من 40 تطبيق",
       "features": [
         "واجهة ZinOu BLS Assist Professional: السرعة، الوقود، دورات المحرك، حرارة المحرك، البطارية، ضغط الإطارات، حالة الأبواب وفرامل اليد",
@@ -73,7 +86,9 @@ window.SITE_DATA = {
       "years": "",
       "image": "images/coolray-full-option.png",
       "flashes": [
-        { "type": "coolray2" }
+        {
+          "type": "coolray2"
+        }
       ]
     },
     {
@@ -83,7 +98,9 @@ window.SITE_DATA = {
       "years": "",
       "image": "images/coolray-super-max.png",
       "flashes": [
-        { "type": "coolray2" }
+        {
+          "type": "coolray2"
+        }
       ]
     }
   ]
